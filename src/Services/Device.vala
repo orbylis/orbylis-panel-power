@@ -186,12 +186,12 @@ public class Power.Services.Device : Object {
     }
 
     /* A mouse or keyboard whose battery UPower does not know */
-    public Device.accessory (OculusDevices.Device info) {
+    public Device.accessory (OrbylisDevices.Device info) {
         device_path = "devices:" + info.id;
         update_accessory (info);
     }
 
-    public void update_accessory (OculusDevices.Device info) {
+    public void update_accessory (OrbylisDevices.Device info) {
         device_type = info.kind == "keyboard" ? Type.KEYBOARD : Type.MOUSE;
         model = info.name;
         vendor = "";

@@ -46,15 +46,15 @@ public class Power.Services.DeviceManager : Object {
                 read_devices.begin ();
             }
 
-            OculusDevices.Client.get_default ().changed.connect (update_accessories);
+            OrbylisDevices.Client.get_default ().changed.connect (update_accessories);
             update_accessories ();
         });
     }
 
     /* Batteries of mice and keyboards that only the device service can read, listed along with UPower's */
     private void update_accessories () {
-        var found = new Gee.HashMap<string, OculusDevices.Device> ();
-        foreach (unowned var info in OculusDevices.Client.get_default ().battery_devices ()) {
+        var found = new Gee.HashMap<string, OrbylisDevices.Device> ();
+        foreach (unowned var info in OrbylisDevices.Client.get_default ().battery_devices ()) {
             found["devices:" + info.id] = info;
         }
 

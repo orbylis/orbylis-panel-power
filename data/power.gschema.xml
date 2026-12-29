@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema path="/io/elementary/panel/power/" id="io.elementary.panel.power">
+  <schema path="/org/orbylis/panel/power/" id="org.orbylis.panel.power">
     <key type="b" name="show-percentage">
       <default>false</default>
       <summary>Sets if the percentage of the primary battery is shown in the panel.</summary>

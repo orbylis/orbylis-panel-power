@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-2.0-or-later
- * Oculus Desktop downstream patch (oculus/gamemode): not for elementary upstream.
+ * Orbylis Desktop downstream patch (orbylis/gamemode): not for elementary upstream.
  */
 
 namespace Power.Services.DBusInterfaces {

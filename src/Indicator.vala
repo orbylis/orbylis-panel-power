@@ -44,14 +44,14 @@ public class Power.Indicator : Wingpanel.Indicator {
     construct {
         GLib.Intl.bindtextdomain (Constants.GETTEXT_PACKAGE, Constants.LOCALEDIR);
         GLib.Intl.bind_textdomain_codeset (Constants.GETTEXT_PACKAGE, "UTF-8");
-        Gtk.IconTheme.get_for_display (Gdk.Display.get_default ()).add_resource_path ("/com/oculusdesktop/panel/power");
+        Gtk.IconTheme.get_for_display (Gdk.Display.get_default ()).add_resource_path ("/org/orbylis/panel/power");
 
         dm = Power.Services.DeviceManager.get_default ();
         brightness_manager = Services.BrightnessManager.get_default ();
         // Start watching GameMode as soon as the indicator loads (holds the Performance profile).
         Services.GameModeManager.get_default ();
 
-        settings = new GLib.Settings ("io.elementary.panel.power");
+        settings = new GLib.Settings ("org.orbylis.panel.power");
 
         var brightness_up = new Wingpanel.KeybindingHelper.SignalAction ();
         brightness_up.activated.connect (global_brightness_up);

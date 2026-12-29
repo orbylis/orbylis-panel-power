@@ -19,9 +19,9 @@ public class Power.Widgets.PowerModeList : Gtk.Box {
     static construct {
         device_manager = Services.DeviceManager.get_default ();
 
-        var schema = SettingsSchemaSource.get_default ().lookup ("io.elementary.settings-daemon.power", true);
+        var schema = SettingsSchemaSource.get_default ().lookup ("org.orbylis.settings-daemon.power", true);
         if (schema != null && schema.has_key ("profile-plugged-in") && schema.has_key ("profile-on-good-battery")) {
-            settings = new GLib.Settings ("io.elementary.settings-daemon.power");
+            settings = new GLib.Settings ("org.orbylis.settings-daemon.power");
         } else {
             warning ("settings-daemon schema not found, power mode setting not available");
         }

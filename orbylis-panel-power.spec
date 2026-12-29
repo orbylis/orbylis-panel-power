@@ -1,10 +1,10 @@
 
-Name:           oculus-panel-power
+Name:           orbylis-panel-power
 Version:        27.0
 Release:        %autorelease -b 13
 Summary:        Power indicator for the panel
 License:        GPL-2.0-or-later AND GPL-3.0-or-later
-URL:            https://github.com/oculus-desktop/oculus-panel-power
+URL:            https://github.com/orbylis/orbylis-panel-power
 # This spec lives in the source repository; the archive is "git archive" of the released commit
 Source0:        %{name}-%{version}.tar.gz
 
@@ -19,7 +19,7 @@ BuildRequires:  git
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gobject-2.0)
 BuildRequires:  pkgconfig(granite-7)
-BuildRequires:  pkgconfig(oculusdevices-1)
+BuildRequires:  pkgconfig(orbylisdevices-1)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libgtop-2.0)
 BuildRequires:  pkgconfig(libudev)
@@ -31,7 +31,7 @@ BuildRequires:  xorg-x11-server-Xvfb
 The panel indicator that shows the battery and what is using it.
 
 It originated at elementary OS (https://github.com/elementary/panel-power) and
-is now maintained by Oculus Desktop.
+is now maintained by Orbylis Desktop.
 
 %prep
 %autosetup
@@ -42,16 +42,16 @@ is now maintained by Oculus Desktop.
 
 %install
 %meson_install
-%find_lang com.oculusdesktop.panel.power
+%find_lang org.orbylis.panel.power
 
 %check
 # Left to the repository's CI: its one test waits for key events a build root does not deliver
 
-%files -f com.oculusdesktop.panel.power.lang
+%files -f org.orbylis.panel.power.lang
 %license COPYING
 %{_libdir}/wingpanel-9/
-%{_datadir}/glib-2.0/schemas/com.oculusdesktop.panel.power.gschema.xml
-%{_metainfodir}/com.oculusdesktop.panel.power.metainfo.xml
+%{_datadir}/glib-2.0/schemas/org.orbylis.panel.power.gschema.xml
+%{_metainfodir}/org.orbylis.panel.power.metainfo.xml
 
 %changelog
 %autochangelog

@@ -88,7 +88,7 @@ public class FakeDevice : Object {
     public uint64 update_time { get; set; }
 }
 
-[DBus (name = "com.oculusdesktop.gala.BrightnessManager")]
+[DBus (name = "org.orbylis.gala.BrightnessManager")]
 public class FakeBrightness : Object {
     private double global = 0.5;
     private double[] monitors = { 0.4, 0.8 };
@@ -370,13 +370,13 @@ public class Fakes {
             connection.register_object (DEVICES + "battery", battery);
             connection.register_object (DEVICES + "mouse", mouse);
             connection.register_object (DEVICES + "sparse", sparse);
-            connection.register_object ("/com/oculusdesktop/gala/BrightnessManager", brightness);
+            connection.register_object ("/org/orbylis/gala/BrightnessManager", brightness);
             connection.register_object ("/com/feralinteractive/GameMode", game_mode);
             connection.register_object ("/org/gnome/Shell", shell);
             connection.register_object ("/net/hadess/PowerProfiles", profiles);
             connection.register_object ("/org/freedesktop/portal/desktop", new FakePortal ());
             foreach (unowned var name in new string[] {
-                "org.freedesktop.UPower", "com.oculusdesktop.gala.BrightnessManager",
+                "org.freedesktop.UPower", "org.orbylis.gala.BrightnessManager",
                 "com.feralinteractive.GameMode", "net.hadess.PowerProfiles", "org.freedesktop.portal.Desktop",
                 "org.gnome.Shell"
             }) {
@@ -491,7 +491,7 @@ private Gtk.Revealer percent_revealer () {
 /* Each case has an indicator of its own in a window of its own, on services put back as they started. The indicator's
  * managers are one per program, so they are waited for to hear of it */
 private void indicator_up (void* fixture) {
-    foreach (unowned var id in new string[] { "io.elementary.panel.power", "io.elementary.settings-daemon.power" }) {
+    foreach (unowned var id in new string[] { "org.orbylis.panel.power", "org.orbylis.settings-daemon.power" }) {
         var settings = new Settings (id);
         foreach (unowned var key in settings.settings_schema.list_keys ()) {
             settings.reset (key);
@@ -559,7 +559,7 @@ private void the_panel_shows_the_battery () {
     assert_true (panel_tooltip ().contains ("Battery: 55% remaining—2 hours until empty"));
     assert_true (panel_tooltip ().contains ("Middle-click to show percentage"));
 
-    var settings = new Settings ("io.elementary.panel.power");
+    var settings = new Settings ("org.orbylis.panel.power");
     settings.set_boolean ("show-percentage", true);
     wait_for (() => percent_revealer ().reveal_child, "the percentage");
     wait_for (() => panel_tooltip ().contains ("Middle-click to hide percentage"), "the other hint");
@@ -577,7 +577,7 @@ private void the_panel_spaces_the_battery_and_percentage () {
     icon.measure (Gtk.Orientation.HORIZONTAL, -1, out icon_min, out icon_nat, null, null);
     assert_cmpint (display_nat, CompareOperator.EQ, icon_nat);
 
-    var settings = new Settings ("io.elementary.panel.power");
+    var settings = new Settings ("org.orbylis.panel.power");
     settings.set_boolean ("show-percentage", true);
     wait_for (() => percent_revealer ().child_revealed, "the percentage to reveal");
 
@@ -707,7 +707,7 @@ private void the_popover_sets_each_screen () {
 }
 
 private void expect_warning (string text) {
-    Test.expect_message ("io.elementary.panel.power", LogLevelFlags.LEVEL_WARNING, text);
+    Test.expect_message ("org.orbylis.panel.power", LogLevelFlags.LEVEL_WARNING, text);
 }
 
 private void a_failing_screen_is_only_warned_about () {
@@ -737,7 +737,7 @@ private void a_failing_screen_is_only_warned_about () {
 }
 
 private void press (string key) {
-    var accelerators = new Settings ("io.elementary.panel.power").get_strv (key);
+    var accelerators = new Settings ("org.orbylis.panel.power").get_strv (key);
     assert_cmpuint (accelerators.length, CompareOperator.GT, 0);
     fakes.shell.press (accelerators[0]);
 }
@@ -818,7 +818,7 @@ private Gtk.CheckButton mode (string label) {
 }
 
 private void power_modes_are_kept_for_battery_and_mains () {
-    var settings = new Settings ("io.elementary.settings-daemon.power");
+    var settings = new Settings ("org.orbylis.settings-daemon.power");
     wait_for (() => all (popover, typeof (Gtk.CheckButton)).length == 3, "the modes");
     // On battery
     wait_for (() => mode ("Balanced").active, "the battery mode");

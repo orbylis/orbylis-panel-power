@@ -10,8 +10,8 @@
  * time, and only the latest value of each is sent.
  */
 public class Power.Services.BrightnessManager : Object {
-    private const string GALA_INTERFACE = "com.oculusdesktop.gala.BrightnessManager";
-    private const string GALA_PATH = "/com/oculusdesktop/gala/BrightnessManager";
+    private const string GALA_INTERFACE = "org.orbylis.gala.BrightnessManager";
+    private const string GALA_PATH = "/org/orbylis/gala/BrightnessManager";
     // Stands for all screens together in the queue of writes
     private const int GLOBAL = -1;
     private const double UNKNOWN = -1.0;

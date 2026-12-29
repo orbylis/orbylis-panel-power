@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-[DBus (name = "com.oculusdesktop.gala.BrightnessManager")]
+[DBus (name = "org.orbylis.gala.BrightnessManager")]
 interface Power.GalaBrightnessManager : GLib.Object {
     public signal void monitors_changed ();
     public signal void monitor_brightness_changed (int index, double value);

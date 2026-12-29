@@ -241,9 +241,9 @@ private void gala_name (string method, Variant arguments) {
 private void a_restarted_gala_is_read_again () {
     var manager = Power.Services.BrightnessManager.get_default ();
     wait_for (() => manager.has_monitors, "the screens");
-    gala_name ("ReleaseName", new Variant ("(s)", "com.oculusdesktop.gala.BrightnessManager"));
+    gala_name ("ReleaseName", new Variant ("(s)", "org.orbylis.gala.BrightnessManager"));
     wait_for (() => !manager.has_monitors, "no screens without Gala");
-    gala_name ("RequestName", new Variant ("(su)", "com.oculusdesktop.gala.BrightnessManager", 0));
+    gala_name ("RequestName", new Variant ("(su)", "org.orbylis.gala.BrightnessManager", 0));
     wait_for (() => manager.has_monitors && manager.get_global_brightness () > 0, "the screens again");
 }
 
@@ -252,12 +252,12 @@ private void a_gala_gone_mid_write_leaves_no_brightness () {
     wait_for (() => manager.has_monitors && manager.get_global_brightness () > 0, "the screens");
     slow_services ();
     manager.set_global_brightness (0.7);
-    gala_name ("ReleaseName", new Variant ("(s)", "com.oculusdesktop.gala.BrightnessManager"));
+    gala_name ("ReleaseName", new Variant ("(s)", "org.orbylis.gala.BrightnessManager"));
     wait_for (() => !manager.has_monitors, "no screens without Gala");
     var level = manager.get_global_brightness ();
     quick_services ();
     settle (DELAY_MS * 2);
-    gala_name ("RequestName", new Variant ("(su)", "com.oculusdesktop.gala.BrightnessManager", 0));
+    gala_name ("RequestName", new Variant ("(su)", "org.orbylis.gala.BrightnessManager", 0));
     wait_for (() => manager.has_monitors && manager.get_global_brightness () > 0, "the screens again");
     assert_true (level == -1.0);
 }

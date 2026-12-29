@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-2.0-or-later
- * Oculus Desktop downstream patch (oculus/gamemode): not for elementary upstream.
+ * Orbylis Desktop downstream patch (orbylis/gamemode): not for elementary upstream.
  * Removal condition: elementary gains GameMode integration in panel-power.
  */
 
@@ -113,7 +113,7 @@ public class Power.Services.GameModeManager : Object {
                 );
             }
             cookie = yield hold_proxy.hold_profile (
-                "performance", "Game Mode is active", "com.oculusdesktop.wingpanel.power"
+                "performance", "Game Mode is active", "org.orbylis.wingpanel.power"
             );
             has_hold = true;
         } catch (Error e) {

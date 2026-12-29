@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Stand-in for the settings daemon's schema, with only the keys the indicator reads -->
 <schemalist>
-  <schema path="/io/elementary/settings-daemon/power/" id="io.elementary.settings-daemon.power">
+  <schema path="/org/orbylis/settings-daemon/power/" id="org.orbylis.settings-daemon.power">
     <key type="s" name="profile-plugged-in"><default>'performance'</default></key>
     <key type="s" name="profile-on-good-battery"><default>'balanced'</default></key>
   </schema>
