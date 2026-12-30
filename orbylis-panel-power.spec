@@ -18,12 +18,12 @@ BuildRequires:  sassc
 BuildRequires:  git
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gobject-2.0)
-BuildRequires:  pkgconfig(granite-7)
+BuildRequires:  pkgconfig(granite-9)
 BuildRequires:  pkgconfig(orbylisdevices-1)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libgtop-2.0)
 BuildRequires:  pkgconfig(libudev)
-BuildRequires:  pkgconfig(wingpanel-9)
+BuildRequires:  pkgconfig(orbylispanel)
 BuildRequires:  dbus-daemon
 BuildRequires:  xorg-x11-server-Xvfb
 
@@ -49,7 +49,7 @@ is now maintained by Orbylis Desktop.
 
 %files -f org.orbylis.panel.power.lang
 %license COPYING
-%{_libdir}/wingpanel-9/
+%{_libdir}/orbylispanel/
 %{_datadir}/glib-2.0/schemas/org.orbylis.panel.power.gschema.xml
 %{_metainfodir}/org.orbylis.panel.power.metainfo.xml
 
